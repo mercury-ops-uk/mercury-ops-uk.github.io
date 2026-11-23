@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mercury-ops-uk.github.io/sitemap.xml

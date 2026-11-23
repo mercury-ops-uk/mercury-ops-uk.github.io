@@ -1,0 +1,61 @@
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  max-width: 44rem;
+  margin: 2rem auto;
+  padding: 0 1rem 2rem;
+  line-height: 1.5;
+  color: #111;
+  background: #fff;
+}
+a { color: #111; }
+.brand { font-weight: bold; text-decoration: none; }
+.site-nav { margin: 0.4rem 0 1.5rem; }
+.site-nav a { margin-right: 1rem; }
+h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 0.6rem; }
+h2 { font-size: 1.2rem; margin: 1.6rem 0 0.5rem; }
+.price { font-size: 1.4rem; font-weight: bold; margin: 0 0 0.3rem; }
+.meta { color: #333; margin: 0 0 1rem; }
+img { max-width: 100%; height: auto; }
+.hero { margin: 0 0 1rem; }
+.buy {
+  display: inline-block;
+  margin: 0.4rem 0.7rem 0.4rem 0;
+  padding: 0.65rem 1.15rem;
+  background: #111;
+  color: #fff;
+  text-decoration: none;
+}
+.buy-secondary {
+  background: #fff;
+  color: #111;
+  border: 1px solid #111;
+}
+.products { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+.products li {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 1rem;
+  margin: 0 0 1.4rem;
+  padding: 0 0 1.4rem;
+  border-bottom: 1px solid #ddd;
+  align-items: start;
+}
+.products img { width: 8.5rem; }
+.products h2 { margin: 0 0 0.3rem; font-size: 1.15rem; }
+.products .price { font-size: 1.15rem; }
+@media (max-width: 36rem) {
+  .products li { grid-template-columns: 1fr; }
+  .products img { width: 100%; max-width: 22rem; }
+}
+ul { padding-left: 1.2rem; }
+footer {
+  margin-top: 3rem;
+  font-size: 0.9rem;
+  color: #444;
+  border-top: 1px solid #ddd;
+  padding-top: 1rem;
+}
+footer nav { margin-bottom: 0.6rem; }
+footer a { color: #444; margin-right: 0.9rem; }
