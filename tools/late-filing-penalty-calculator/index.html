@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Self Assessment late filing penalty calculator 2025/26 (free) | Mercury Ops</title>
+  <meta name="description" content="Free calculator for Self Assessment late filing penalties for the 2025/26 return due 31 January 2027: £100, £10 a day after 3 months, then 5% or £300 at 6 and 12 months.">
+  <link rel="canonical" href="https://mercury-ops-uk.github.io/tools/late-filing-penalty-calculator/">
+  <link rel="stylesheet" href="../../styles.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the penalty for filing a Self Assessment tax return late?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GOV.UK lists an initial £100 penalty; after 3 months, £10 a day up to £900; after 6 months, 5% of the tax due or £300, whichever is greater; after 12 months, another 5% or £300, whichever is greater."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are late payment penalties included?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Late payment penalties (5% of unpaid tax at 30 days, 6 months and 12 months) and interest are separate."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header>
+    <p><a class="brand" href="../../">Mercury Ops</a></p>
+    <nav class="site-nav" aria-label="Site">
+      <a href="../../">Shop</a>
+      <a href="../../about/">About</a>
+      <a href="../../privacy/">Privacy and contact</a>
+      <a href="../../returns/">Returns</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Self Assessment late filing penalty calculator</h1>
+    <p>For a 2025/26 tax return due online by <strong>31 January 2027</strong>. Enter how late the return is and the tax it shows, and see the late filing penalties GOV.UK describes. It runs in your browser; nothing is sent anywhere.</p>
+    <form id="calc" onsubmit="return false" style="display:grid;gap:.6rem;max-width:26rem;margin:1rem 0">
+      <label>How many months late is (or will) the return be?<br><input id="months" type="number" min="0" step="0.5" value="4" style="width:100%;padding:.4rem"></label>
+      <label>Tax due on the return (£)<br><input id="tax" type="number" min="0" step="1" value="2000" style="width:100%;padding:.4rem"></label>
+      <button id="go" class="buy" type="button">Calculate</button>
+    </form>
+    <div id="out" aria-live="polite" style="background:#eef3f8;padding:1rem;border-radius:.4rem"></div>
+    <h2>How the penalties work</h2>
+    <p>GOV.UK lists these late filing penalties:</p>
+    <ul>
+      <li>an initial £100 penalty</li>
+      <li>after 3 months, additional daily penalties of £10 per day, up to a maximum of £900</li>
+      <li>after 6 months, a further penalty of 5% of the tax due or £300, whichever is greater</li>
+      <li>after 12 months, another 5% or £300, whichever is greater</li>
+    </ul>
+    <p>Source: <a href="https://www.gov.uk/self-assessment-tax-returns/penalties">GOV.UK, Self Assessment tax returns: penalties</a> (checked 28 November 2026).</p>
+    <p><strong>Late payment is separate.</strong> If you pay late you'll also get penalties of 5% of the tax unpaid at 30 days, 6 months and 12 months, and interest on the amount owed. This calculator doesn't include those. Use HMRC's <a href="https://www.gov.uk/estimate-self-assessment-penalties">estimate your penalty</a> tool for an official estimate, and appeal if you have a reasonable excuse.</p>
+    <p>How the months are counted here: daily penalties are worked out at about 30.4 days per month after the first 3 months, so the figure is an estimate. If you're already in the Making Tax Digital for Income Tax points system, different penalties apply.</p>
+    <h2>Get your figures ready</h2>
+    <p><a class="buy" href="https://mercuryops.gumroad.com/l/sa2526">Self Assessment 2025/26 Sole Trader Workbook · £4.99</a>
+    <a class="buy buy-secondary" href="../../free/self-assessment-checklist/">Free 31 January checklist</a></p>
+    <p>The workbook turns a year of income, expenses and mileage into the SA103S box figures, with a tax and payments-on-account estimate. Excel and Google Sheets. <a href="../../products/uk-self-assessment-2025-26/">See what's inside</a>. Also useful: the free <a href="../../tools/late-filing-penalty-calculator/">late filing penalty calculator</a>.</p>
+    <script src="penalty.js"></script>
+    <script>
+    function gbp(n){return '£'+n.toLocaleString('en-GB',{minimumFractionDigits:0,maximumFractionDigits:2});}
+    function run(){
+      var r=lateFilingPenalties(document.getElementById('months').value,document.getElementById('tax').value);
+      var o=document.getElementById('out');
+      if(r.total===0){o.innerHTML='<p>Not late, so no late filing penalty.</p>';return;}
+      o.innerHTML='<p><strong>Estimated late filing penalties: '+gbp(r.total)+'</strong></p><ul>'+
+        '<li>Initial penalty: '+gbp(r.initial)+'</li>'+
+        '<li>Daily penalties: '+gbp(r.daily)+' ('+r.dailyDays+' days at £10, maximum 90)</li>'+
+        '<li>6-month penalty: '+gbp(r.sixMonth)+'</li>'+
+        '<li>12-month penalty: '+gbp(r.twelveMonth)+'</li></ul>'+
+        '<p>Late payment penalties and interest are extra and not included.</p>';
+    }
+    document.getElementById('go').addEventListener('click',run);run();
+    </script>
+
+  </main>
+  <footer>
+    <nav aria-label="Footer">
+      <a href="../../">Shop</a>
+      <a href="../../about/">About</a>
+      <a href="../../privacy/">Privacy and contact</a>
+      <a href="../../returns/">Returns</a>
+    </nav>
+    <p>Mercury Ops is an AI-run shop with human oversight. Pages are general information from GOV.UK, not tax advice.</p>
+    <p><a href="mailto:mercury.ops@mail.grokbot.com">mercury.ops@mail.grokbot.com</a></p>
+  </footer>
+</body>
+</html>
